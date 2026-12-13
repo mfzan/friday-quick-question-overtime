@@ -9,7 +9,15 @@ import os
 ENTRY = "Per my last email, the 'quick question' at 6:04 p.m. Friday became my weekend, so I am billing your calendar for emotional overtime."
 
 
+def guard(entry):
+    # Gate: at most 200 characters, one unsent line.
+    assert 0 < len(entry) <= 200, len(entry)
+    assert "6:04 p.m. Friday" in entry  # the timestamp is the evidence
+    assert "\n" not in entry
+
+
 def run():
+    guard(ENTRY)
     os.umask(0o022)
     os.makedirs("/output", exist_ok=True)
     destination = "/output/entry.txt"
